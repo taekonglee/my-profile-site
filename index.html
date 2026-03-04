@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>홍길동 - 프론트엔드 개발자</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0d0d1a;
+      --bg-card: #12121f;
+      --bg-elevated: #1a1a2e;
+      --accent: #ff6b35;
+      --accent-hover: #e85a24;
+      --accent-glow: rgba(255, 107, 53, 0.25);
+      --text-primary: #ffffff;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --badge-bg: #1e1e30;
+      --border-subtle: rgba(255,255,255,0.07);
+    }
+
+    * {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .nav-blur {
+      backdrop-filter: blur(12px);
+      background: rgba(13, 13, 26, 0.8);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section {
+      opacity: 0;
+    }
+
+    .section.visible {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    /* ========== NAVBAR ========== */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 50;
+      transition: all 0.3s ease;
+    }
+
+    nav .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    nav ul {
+      display: none;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      nav ul {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      color: var(--accent);
+    }
+
+    .nav-link.nav-active {
+      color: var(--accent) !important;
+    }
+
+    /* ========== HERO ========== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 5rem;
+      padding-bottom: 2rem;
+    }
+
+    .hero-container {
+      max-width: 1200px;
+      width: 100%;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-left .hero-greeting {
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero-left .hero-greeting::after {
+      content: '.';
+      color: var(--accent);
+      font-weight: 700;
+      margin-left: 0.3rem;
+    }
+
+    .hero-left .hero-name {
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+      line-height: 1.2;
+    }
+
+    .name-underline {
+      display: inline-block;
+      width: 80px;
+      height: 3px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .hero-left h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero-left .subtitle {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .hero-left .subtitle::after {
+      content: '';
+      display: block;
+      height: 4px;
+      background: var(--accent);
+      width: 60px;
+      margin-top: 0.5rem;
+    }
+
+    .hero-left p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin: 1.5rem 0 2rem 0;
+      line-height: 1.8;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.75rem 1.75rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent);
+      color: var(--bg-primary);
+    }
+
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      background: radial-gradient(circle at center, rgba(255, 107, 53, 0.05) 0%, transparent 70%);
+      padding: 2rem;
+      border-radius: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-right {
+        margin-top: 2rem;
+        padding: 1rem;
+      }
+    }
+
+    .profile-image {
+      width: 320px;
+      height: 400px;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 30px var(--accent-glow));
+    }
+
+    @media (max-width: 768px) {
+      .profile-image {
+        width: 240px;
+        height: 300px;
+      }
+
+      .hero-left h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-left .subtitle {
+        font-size: 2rem;
+      }
+    }
+
+    /* ========== TECH TICKER ========== */
+    .tech-ticker {
+      margin-top: 3rem;
+      overflow: hidden;
+      padding: 1.5rem 0;
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 1.5rem;
+      animation: scrollTicker 20s linear infinite;
+      width: fit-content;
+    }
+
+    .tech-ticker:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollTicker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      white-space: nowrap;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .ticker-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    /* ========== ABOUT ========== */
+    #about {
+      padding: 5rem 1.5rem;
+    }
+
+    .about-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .about-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .about-left {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .about-left::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 3px;
+      background: var(--accent);
+    }
+
+    .service-item {
+      margin-bottom: 2rem;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .service-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1.5px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .service-label {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .about-right h3 {
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .about-right h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .about-right p {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.5rem;
+    }
+
+    /* ========== PROJECTS ========== */
+    #projects {
+      padding: 5rem 1.5rem;
+    }
+
+    .projects-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .projects-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .projects-header h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .project-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 4rem;
+    }
+
+    .project-item:nth-child(even) {
+      direction: rtl;
+    }
+
+    .project-item:nth-child(even) > * {
+      direction: ltr;
+    }
+
+    @media (max-width: 768px) {
+      .project-item {
+        grid-template-columns: 1fr;
+        direction: ltr !important;
+      }
+
+      .project-item:nth-child(even) > * {
+        direction: ltr;
+      }
+    }
+
+    .project-content h3 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tech-badge {
+      background: var(--badge-bg);
+      color: var(--text-secondary);
+      padding: 0.4rem 0.8rem;
+      border-radius: 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .project-description {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .project-link-text {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+    }
+
+    .project-link-text:hover {
+      color: var(--accent);
+    }
+
+    .terminal-preview {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 0.8rem;
+    }
+
+    .terminal-header {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .terminal-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: #ff5f57; }
+    .dot-yellow { background: #ffbd2e; }
+    .dot-green { background: #28c840; }
+
+    .terminal-code {
+      color: var(--text-secondary);
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    /* ========== CONTACT ========== */
+    #contact {
+      padding: 5rem 1.5rem;
+    }
+
+    .contact-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-left h3 {
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .contact-left h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 2rem;
+      line-height: 1.2;
+    }
+
+    .contact-left .btn {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.75rem 0;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-bottom-color: var(--accent);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-submit {
+      align-self: flex-start;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 1.5rem;
+      background: var(--bg-primary);
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .footer-text {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bg-primary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+      background: var(--accent-hover);
+      transform: translateY(-3px);
+    }
+
+    .social-link svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="logo">홍길동</div>
+      <ul>
+        <li><a href="#about" class="nav-link">소개</a></li>
+        <li><a href="#projects" class="nav-link">프로젝트</a></li>
+        <li><a href="#contact" class="nav-link">연락처</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="section">
+    <div class="hero-container">
+      <div class="hero-left">
+        <p class="hero-greeting">안녕하세요.</p>
+        <p class="hero-name"><span class="name-underline"></span>저는 홍길동입니다.</p>
+        <h1>
+          <span class="subtitle">프론트엔드 개발자</span>
+        </h1>
+        <p>
+          사용자 경험을 중시하는 개발자입니다.<br>
+          깔끔하고 효율적인 코드로 문제를 해결하고,<br>
+          사람들이 쉽게 사용할 수 있는 인터페이스를<br>
+          만들어갑니다.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+          <a href="#contact" class="btn btn-secondary">연락하기</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <img src="profile.svg" alt="프로필 사진" class="profile-image">
+      </div>
+    </div>
+
+    <!-- Tech Ticker -->
+    <div class="tech-ticker">
+      <div class="ticker-track">
+        <span class="ticker-item"><span class="ticker-dot"></span> React</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> TypeScript</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> Tailwind CSS</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> JavaScript</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> HTML/CSS</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> Git</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> REST API</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> React</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> TypeScript</span>
+        <span class="ticker-item"><span class="ticker-dot"></span> Tailwind CSS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="about-container">
+      <div class="about-left">
+        <div class="service-item">
+          <div class="service-icon">📱</div>
+          <div class="service-label">반응형 디자인</div>
+        </div>
+        <div class="service-item">
+          <div class="service-icon">⚡</div>
+          <div class="service-label">고성능 개발</div>
+        </div>
+        <div class="service-item">
+          <div class="service-icon">🎨</div>
+          <div class="service-label">깔끔한 UI</div>
+        </div>
+      </div>
+
+      <div class="about-right">
+        <h3>소개</h3>
+        <h2>저에 대해</h2>
+        <p>
+          저는 3년 이상의 프론트엔드 개발 경험을 가진 개발자입니다.
+          React와 TypeScript를 주로 사용하며, Tailwind CSS로 효율적인 스타일링을 합니다.
+          사용자 중심의 설계와 깔끔한 코드 구조를 통해 지속 가능한 프로젝트를 만들고 있습니다.
+          항상 새로운 기술을 학습하고, 팀과 함께 성장하는 것을 즐깁니다.
+        </p>
+        <div class="stats">
+          <div class="stat-item">
+            <div class="stat-number">20+</div>
+            <div class="stat-label">프로젝트</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">95%</div>
+            <div class="stat-label">만족도</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">3+</div>
+            <div class="stat-label">경력</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="section">
+    <div class="projects-container">
+      <div class="projects-header">
+        <h2>프로젝트</h2>
+      </div>
+
+      <!-- Project 1 -->
+      <div class="project-item">
+        <div class="project-content">
+          <h3>Todo App</h3>
+          <div class="project-tech">
+            <span class="tech-badge">React</span>
+            <span class="tech-badge">TypeScript</span>
+            <span class="tech-badge">Tailwind</span>
+          </div>
+          <p class="project-description">
+            React + TypeScript로 만든 할일 관리 앱입니다.
+            상태 관리를 효율적으로 하고, 사용자 친화적인 인터페이스를 제공합니다.
+          </p>
+          <div class="project-links">
+            <a href="#" class="btn btn-primary">GitHub 보기</a>
+            <a href="#" class="project-link-text">프로젝트 보기 ↗</a>
+          </div>
+        </div>
+        <div class="terminal-preview">
+          <div class="terminal-header">
+            <div class="terminal-dot dot-red"></div>
+            <div class="terminal-dot dot-yellow"></div>
+            <div class="terminal-dot dot-green"></div>
+          </div>
+          <div class="terminal-code">
+            $ npm run dev<br>
+            <br>
+            > todo-app@1.0.0 dev<br>
+            > vite<br>
+            <br>
+            ✓ 200 modules ready
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-item">
+        <div class="project-content">
+          <h3>Weather Dashboard</h3>
+          <div class="project-tech">
+            <span class="tech-badge">JavaScript</span>
+            <span class="tech-badge">API</span>
+            <span class="tech-badge">CSS</span>
+          </div>
+          <p class="project-description">
+            OpenWeather API를 활용한 실시간 날씨 대시보드입니다.
+            깔끔한 UI로 다양한 위치의 날씨 정보를 확인할 수 있습니다.
+          </p>
+          <div class="project-links">
+            <a href="#" class="btn btn-primary">GitHub 보기</a>
+            <a href="#" class="project-link-text">프로젝트 보기 ↗</a>
+          </div>
+        </div>
+        <div class="terminal-preview">
+          <div class="terminal-header">
+            <div class="terminal-dot dot-red"></div>
+            <div class="terminal-dot dot-yellow"></div>
+            <div class="terminal-dot dot-green"></div>
+          </div>
+          <div class="terminal-code">
+            $ fetch('/api/weather')<br>
+            <br>
+            Promise { pending }<br>
+            <br>
+            Response { status: 200 }
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-item">
+        <div class="project-content">
+          <h3>Portfolio Site</h3>
+          <div class="project-tech">
+            <span class="tech-badge">HTML</span>
+            <span class="tech-badge">CSS</span>
+            <span class="tech-badge">JavaScript</span>
+          </div>
+          <p class="project-description">
+            현재 보고 있는 포트폴리오 사이트입니다.
+            반응형 디자인과 부드러운 애니메이션으로 전문적인 이미지를 전달합니다.
+          </p>
+          <div class="project-links">
+            <a href="#" class="btn btn-primary">GitHub 보기</a>
+            <a href="#" class="project-link-text">프로젝트 보기 ↗</a>
+          </div>
+        </div>
+        <div class="terminal-preview">
+          <div class="terminal-header">
+            <div class="terminal-dot dot-red"></div>
+            <div class="terminal-dot dot-yellow"></div>
+            <div class="terminal-dot dot-green"></div>
+          </div>
+          <div class="terminal-code">
+            $ npm run build<br>
+            <br>
+            vite v4.0.0 building for production<br>
+            ✓ 24 modules transformed
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section">
+    <div class="contact-container">
+      <div class="contact-left">
+        <h3>연락처</h3>
+        <h2>함께 이야기해요!</h2>
+        <a href="mailto:example@email.com" class="btn btn-primary">이메일 보내기</a>
+      </div>
+
+      <div class="contact-right">
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('감사합니다!');">
+          <div class="form-group">
+            <label for="name">이름</label>
+            <input type="text" id="name" placeholder="홍길동" required>
+          </div>
+          <div class="form-group">
+            <label for="email">이메일</label>
+            <input type="email" id="email" placeholder="example@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="message">메시지</label>
+            <textarea id="message" placeholder="메시지를 입력하세요..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">전송하기</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-text">
+        <p>&copy; 2026 홍길동. 모든 권리는 보유됩니다.</p>
+      </div>
+      <div class="footer-socials">
+        <a href="mailto:example@email.com" class="social-link" title="이메일">
+          <svg viewBox="0 0 24 24">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+        </a>
+        <a href="https://github.com/honggildong" class="social-link" title="GitHub" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+        </a>
+        <a href="https://linkedin.com/in/honggildong" class="social-link" title="LinkedIn" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
